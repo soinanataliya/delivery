@@ -1,5 +1,6 @@
 package microarch.delivery.adapters.out.postgres;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -41,5 +42,15 @@ public class OrderRepositoryImpl implements OrderRepository {
     @Override
     public List<Order> findAllAssigned() {
         return jpa.findAllByStatus(OrderStatus.Assigned);
+    }
+
+    @Override
+    public List<Order> findAllNotCompleted() {
+        var created = jpa.findAllByStatus(OrderStatus.Created);
+        var assigned = jpa.findAllByStatus(OrderStatus.Assigned);
+
+        var result = new ArrayList<Order>(created);
+        result.addAll(assigned);
+        return result;
     }
 }
