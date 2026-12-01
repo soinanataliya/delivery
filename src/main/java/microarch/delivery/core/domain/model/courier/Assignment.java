@@ -19,7 +19,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "assignments")
 
-public final class Assignment extends BaseEntity<UUID> {
+final class Assignment extends BaseEntity<UUID> {
 
     @Column(name = "orderId")
     @Getter
