@@ -24,7 +24,11 @@ public final class CreateOrderCommand {
             return Result.failure(GeneralErrors.valueIsRequired("orderId"));
         }
 
-        var address = new Address(country, city, street, house, apartment);
-        return Result.success(new CreateOrderCommand(orderId, address, volume));
+        var addressResult = Address.create(country, city, street, house, apartment);
+        if (addressResult.isFailure()) {
+            return Result.failure(addressResult.getError());
+        }
+
+        return Result.success(new CreateOrderCommand(orderId, addressResult.getValue(), volume));
     }
 }

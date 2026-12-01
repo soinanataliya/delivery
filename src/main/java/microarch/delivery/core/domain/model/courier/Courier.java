@@ -140,6 +140,34 @@ public final class Courier extends Aggregate<UUID> {
         return UnitResult.failure(Error.of("assignment_not_found", "Назначение не найдено у курьера"));
     }
 
+    public UnitResult<Error> completeOrderAssignment(UUID orderId) {
+        if (orderId == null) {
+            return UnitResult.failure(GeneralErrors.valueIsRequired("orderId"));
+        }
+
+        for (Assignment assignment : assignments) {
+            if (assignment.getOrderId().equals(orderId)) {
+                return assignment.complete(this.location);
+            }
+        }
+
+        return UnitResult.failure(Error.of("assignment_not_found", "Назначение не найдено у курьера"));
+    }
+
+    public boolean hasAssignmentForOrder(UUID orderId) {
+        if (orderId == null) {
+            return false;
+        }
+
+        for (Assignment assignment : assignments) {
+            if (assignment.getOrderId().equals(orderId)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public UnitResult<Error> moveTo(Location destination) {
         if (destination == null) {
             return UnitResult.failure(GeneralErrors.valueIsRequired("destination"));

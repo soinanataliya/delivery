@@ -29,6 +29,7 @@ public final class GetAllCouriersQueryHandleImpl implements GetAllCouriersQueryH
     }
 
     private CourierDto mapToDto(Courier courier) {
-        return new CourierDto(courier.getId(), courier.getName(), courier.getLocation());
+        var location = courier.getLocation();
+        return new CourierDto(courier.getId(), courier.getName(), location.getX(), location.getY());
     }
 }

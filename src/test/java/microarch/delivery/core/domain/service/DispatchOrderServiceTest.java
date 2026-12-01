@@ -45,11 +45,11 @@ public class DispatchOrderServiceTest {
 
         var winnerAssignments = nearestAvailableCourier.getAssignments();
         assertThat(winnerAssignments).hasSize(1);
-        assertThat(winnerAssignments.get(0).getOrderId()).isEqualTo(order.getId());
+        assertThat(nearestAvailableCourier.hasAssignmentForOrder(order.getId())).isTrue();
 
         var fullCourierAssignments = fullCourier.getAssignments();
         assertThat(fullCourierAssignments).hasSize(1);
-        assertThat(fullCourierAssignments.get(0).getOrderId()).isEqualTo(existingOrder.getId());
+        assertThat(fullCourier.hasAssignmentForOrder(existingOrder.getId())).isTrue();
 
         assertThat(distantCourier.getAssignments()).isEmpty();
     }
@@ -83,10 +83,10 @@ public class DispatchOrderServiceTest {
 
         var firstCourierAssignments = firstCourier.getAssignments();
         assertThat(firstCourierAssignments).hasSize(1);
-        assertThat(firstCourierAssignments.get(0).getOrderId()).isEqualTo(firstExistingOrder.getId());
+        assertThat(firstCourier.hasAssignmentForOrder(firstExistingOrder.getId())).isTrue();
 
         var secondCourierAssignments = secondCourier.getAssignments();
         assertThat(secondCourierAssignments).hasSize(1);
-        assertThat(secondCourierAssignments.get(0).getOrderId()).isEqualTo(secondExistingOrder.getId());
+        assertThat(secondCourier.hasAssignmentForOrder(secondExistingOrder.getId())).isTrue();
     }
 }

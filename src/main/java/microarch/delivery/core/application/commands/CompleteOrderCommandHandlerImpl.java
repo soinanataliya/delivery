@@ -1,7 +1,6 @@
 package microarch.delivery.core.application.commands;
 
 import java.util.Optional;
-import java.util.concurrent.ThreadLocalRandom;
 
 import org.springframework.stereotype.Service;
 
@@ -43,17 +42,11 @@ public class CompleteOrderCommandHandlerImpl implements CompleteOrderCommandHand
         var courier = courierResult.get();
         var order = orderResult.get();
 
-        var assignment = courier.getAssignments().stream().filter(item -> item.getOrderId().equals(order.getId()))
-                .findFirst();
-        if (assignment.isEmpty()) {
-            return UnitResult.failure(GeneralErrors.notFound("assignment for order", order.getId()));
-        }
-
         if (order.getStatus() != OrderStatus.Assigned) {
             return order.complete();
         }
 
-        var assignmentResult = courier.completeAssignment(assignment.get().getId());
+        var assignmentResult = courier.completeOrderAssignment(order.getId());
         if (assignmentResult.isFailure()) {
             return assignmentResult;
         }
