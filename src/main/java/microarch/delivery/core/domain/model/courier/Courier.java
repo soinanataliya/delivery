@@ -1,5 +1,6 @@
 package microarch.delivery.core.domain.model.courier;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
@@ -41,7 +42,7 @@ public final class Courier extends Aggregate<UUID> {
     private Location location;
 
     @Column(name = "assignments")
-    @OneToMany
+    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinColumn(name = "courier_id")
     private final List<Assignment> assignments;
 

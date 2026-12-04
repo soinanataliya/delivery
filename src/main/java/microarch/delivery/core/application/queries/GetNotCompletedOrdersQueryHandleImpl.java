@@ -28,12 +28,10 @@ public final class GetNotCompletedOrdersQueryHandleImpl implements GetNotComplet
     }
 
     private GetNotCompletedOrdersResponse mapToDto(List<Order> orders) {
-        List<OrderDto> ordersDto = orders.stream()
-                .map(currOrder -> {
-                    var location = currOrder.getLocation();
-                    return new OrderDto(currOrder.getId(), location.getX(), location.getY());
-                })
-                .collect(Collectors.toList());
+        List<OrderDto> ordersDto = orders.stream().map(currOrder -> {
+            var location = currOrder.getLocation();
+            return new OrderDto(currOrder.getId(), location.getX(), location.getY());
+        }).collect(Collectors.toList());
 
         return new GetNotCompletedOrdersResponse(ordersDto);
     }
