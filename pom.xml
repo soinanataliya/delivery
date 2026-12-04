@@ -295,7 +295,7 @@
             </plugin>
 
             <!-- Плагин для генерации кода из Swagger Open API -->
-            <!-- <plugin>
+            <plugin>
                 <groupId>org.openapitools</groupId>
                 <artifactId>openapi-generator-maven-plugin</artifactId>
                 <version>7.1.0</version>
@@ -306,7 +306,7 @@
                             <goal>generate</goal>
                         </goals>
                         <configuration>
-                            <inputSpec>https://gitlab.com/microarch-ru/ddd-in-practice/system-design/-/raw/main/services/delivery/contracts/openapi.yml?ref_type=heads</inputSpec>
+                            <inputSpec>${project.basedir}/src/main/java/microarch/delivery/config/contracts/openapi.yml</inputSpec>
                             <generatorName>spring</generatorName>
                             <output>${project.build.directory}/generated-sources/openapi</output>
                             <apiPackage>microarch.delivery.adapters.in.http.api</apiPackage>
@@ -314,6 +314,7 @@
 
                             <configOptions>
                                 <interfaceOnly>true</interfaceOnly>
+                                <useSpringBoot3>true</useSpringBoot3>
                                 <skipDefaultInterface>true</skipDefaultInterface>
                                 <skipPom>true</skipPom>
                                 <generateApiTests>false</generateApiTests>
@@ -327,7 +328,27 @@
                         </configuration>
                     </execution>
                 </executions>
-            </plugin> -->
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>add-openapi-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/openapi/src/main/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
 
             <!-- Плагин для генерации кода из Protobuf -->
             <plugin>
