@@ -9,6 +9,21 @@
 
 ---
 
+## Как запустить
+
+```bash
+make up      # postgres (podman, порт 5433)
+make run     # приложение → API на :8082
+make smoke   # курьер + заказ + назначение Job-ой
+make down    # удалить postgres
+```
+
+См. `Makefile`. Без него: поднять PostgreSQL (5433) и запустить `mvn spring-boot:run` с `DB_PORT=5433`, `GEO_SERVICE_GRPC_HOST=localhost`, `APP_GRPC_GEO_SERVICE_EMBEDDED=true` (локальная заглушка Geo; без неё нужен реальный gRPC-сервис Geo на `:5004`).
+
+Контракт API: `config/contracts/openapi.yml`.
+
+---
+
 # Запросы к БД
 ```
 SELECT * public.assignments;
