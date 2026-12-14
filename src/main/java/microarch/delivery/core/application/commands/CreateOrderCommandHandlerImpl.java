@@ -3,6 +3,7 @@ package microarch.delivery.core.application.commands;
 import org.springframework.stereotype.Service;
 
 import libs.errs.Error;
+import libs.errs.GeneralErrors;
 import libs.errs.UnitResult;
 import microarch.delivery.core.domain.model.Volume;
 import microarch.delivery.core.domain.model.order.Order;
@@ -22,6 +23,11 @@ public class CreateOrderCommandHandlerImpl implements CreateOrderCommandHandler 
 
     @Override
     public UnitResult<Error> handle(CreateOrderCommand command) {
+
+        var existingOrder = orderRepository.findById(command.getOrderId());
+        if (existingOrder.isPresent()) {
+            return UnitResult.failure(GeneralErrors.alreadyExists("order", command.getOrderId()));
+        }
 
         var volumeResult = Volume.create(command.getVolume());
         if (volumeResult.isFailure()) {
