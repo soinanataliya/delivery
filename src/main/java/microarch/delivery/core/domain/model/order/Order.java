@@ -12,6 +12,8 @@ import libs.errs.GeneralErrors;
 import lombok.Getter;
 import microarch.delivery.core.domain.model.Volume;
 import microarch.delivery.core.domain.model.Location;
+import microarch.delivery.core.domain.model.order.events.OrderAssignedDomainEvent;
+import microarch.delivery.core.domain.model.order.events.OrderCompletedDomainEvent;
 import java.util.UUID;
 
 @Entity
@@ -63,6 +65,7 @@ public final class Order extends Aggregate<UUID> {
             return UnitResult.failure(Error.of("not_created", "Заказ не в статусе Создан"));
         }
         this.status = OrderStatus.Assigned;
+        raiseDomainEvent(new OrderAssignedDomainEvent(this));
         return UnitResult.success();
 
     }
@@ -72,6 +75,7 @@ public final class Order extends Aggregate<UUID> {
             return UnitResult.failure(Error.of("not_assigned", "Заказ не присвоен курьеру"));
         }
         this.status = OrderStatus.Completed;
+        raiseDomainEvent(new OrderCompletedDomainEvent(this));
         return UnitResult.success();
 
     }
