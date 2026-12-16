@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
+import libs.ddd.DomainEventPublisher;
 import libs.errs.Error;
 import libs.errs.GeneralErrors;
 import libs.errs.UnitResult;
@@ -13,15 +14,20 @@ import microarch.delivery.core.domain.model.order.OrderStatus;
 import microarch.delivery.core.ports.CourierRepository;
 import microarch.delivery.core.ports.OrderRepository;
 
+import java.util.List;
+
 @Service
 public class CompleteOrderCommandHandlerImpl implements CompleteOrderCommandHandler {
 
     private final CourierRepository courierRepository;
     private final OrderRepository orderRepository;
+    private final DomainEventPublisher domainEventPublisher;
 
-    public CompleteOrderCommandHandlerImpl(CourierRepository courierRepository, OrderRepository orderRepository) {
+    public CompleteOrderCommandHandlerImpl(CourierRepository courierRepository, OrderRepository orderRepository,
+            DomainEventPublisher domainEventPublisher) {
         this.courierRepository = courierRepository;
         this.orderRepository = orderRepository;
+        this.domainEventPublisher = domainEventPublisher;
     }
 
     @Override
@@ -58,6 +64,7 @@ public class CompleteOrderCommandHandlerImpl implements CompleteOrderCommandHand
 
         courierRepository.update(courier);
         orderRepository.update(order);
+        domainEventPublisher.publish(List.of(order));
         return UnitResult.success();
 
     }
